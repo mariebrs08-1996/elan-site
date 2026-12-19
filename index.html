@@ -505,6 +505,21 @@ footer{background:var(--cacao)}
 .testimonial{background:#fff}
 .review-card.unified{border-radius:24px}
 .home-res{background:var(--paper)}
+/* Trois ressources */
+#ressources .home-res-cover.type span{font-size:12px;line-height:1.15}
+#ressources .home-res-cover.type mark{background:#F9E08F;color:inherit}
+#ressources .home-res-cover.type i{font-style:normal;font-size:8px;line-height:1.25;font-weight:600;color:var(--mid)}
+@media(min-width:861px){
+#ressources .home-res-grid{grid-template-columns:repeat(3,1fr)}
+#ressources .home-res-card{flex-direction:column;align-items:flex-start;padding:26px}
+#ressources .home-res-cover{width:118px}
+#ressources .home-res-cover.type{padding:13px 11px}
+#ressources .home-res-cover.type b{font-size:14px}
+#ressources .home-res-cover.type span{font-size:15px}
+#ressources .home-res-cover.type i{font-size:9.5px}
+#ressources .home-res-card>span:last-child{display:flex;flex-direction:column;align-items:flex-start;flex:1}
+#ressources .home-res-card em{margin-top:auto;padding-top:.9rem}
+}
 .final-note{margin-top:.9rem;font-size:1.05rem;line-height:1.55;color:var(--mid);max-width:44ch}
 @media(max-width:900px){.hero-inner{padding-top:2.2rem;padding-bottom:2.4rem}}
 @media(min-width:901px){.hero-h1{font-size:clamp(2.8rem,min(5.3vw,10.5vh),4.2rem)}}
@@ -774,6 +789,10 @@ footer{background:var(--cacao)}
 <h2 class="section-title">Des guides pour avancer, <em>à télécharger.</em></h2>
 </div>
 <div class="home-res-grid">
+<a class="home-res-card" href="/guide-de-la-transition">
+<span class="home-res-cover"><img alt="Couverture du Guide de la transition" loading="lazy" src="/assets/guide-transition-couverture.jpg"/></span>
+<span><small>Pour changer de voie</small><h3>Le Guide de la transition</h3><p>Une méthode en 4 étapes et un canevas à remplir, pour tester vos pistes en un mois sans quitter votre poste.</p><em>Recevoir le guide →</em></span>
+</a>
 <a class="home-res-card" href="/guide-du-candidat">
 <span class="home-res-cover"><img alt="Couverture du Guide du candidat 2026" loading="lazy" src="/assets/guide-candidat-couverture.jpg"/></span>
 <span><small>Pour les candidats</small><h3>Guide du candidat 2026</h3><p>CV, LinkedIn, elevator pitch, entretiens et prise de poste, avec le regard d’une ex-recruteuse.</p><em>Recevoir le guide →</em></span>

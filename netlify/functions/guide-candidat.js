@@ -3,7 +3,14 @@
 //   BREVO_API_KEY             : clé API Brevo
 //   BREVO_LIST_ID             : liste Brevo du Guide du candidat
 //   BREVO_LIST_ID_LIVRE_BLANC : liste Brevo du livre blanc managers (optionnelle)
+//   BREVO_LIST_ID_GUIDE_TRANSITION : liste Brevo du Guide de la transition (optionnelle)
 //   BREVO_FIRSTNAME_ATTR      : attribut prénom, PRENOM par défaut
+
+// Ressources qui ont leur propre liste. Toutes les autres demandes vont dans BREVO_LIST_ID.
+const LISTES = new Map([
+  ['livre-blanc', 'BREVO_LIST_ID_LIVRE_BLANC'],
+  ['guide-transition', 'BREVO_LIST_ID_GUIDE_TRANSITION'],
+]);
 
 exports.handler = async (event) => {
   const json = (statusCode, body) => ({
@@ -23,19 +30,20 @@ exports.handler = async (event) => {
   const prenom = String(data.prenom || '').trim().slice(0, 80);
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json(400, { error: 'email' });
 
-  const livreBlanc = data.ressource === 'livre-blanc';
+  const listeDediee = LISTES.get(data.ressource);
+  const listVar = listeDediee || 'BREVO_LIST_ID';
   const apiKey = process.env.BREVO_API_KEY;
-  const listId = parseInt(livreBlanc ? process.env.BREVO_LIST_ID_LIVRE_BLANC : process.env.BREVO_LIST_ID, 10);
+  const listId = parseInt(process.env[listVar], 10);
 
-  // Livre blanc sans liste configurée : on laisse télécharger, sans inscrire le contact.
-  if (livreBlanc && !listId) {
-    console.warn('BREVO_LIST_ID_LIVRE_BLANC manquant : contact non enregistré');
+  // Liste dédiée pas encore configurée : on laisse télécharger, sans inscrire le contact.
+  if (listeDediee && !listId) {
+    console.warn(listVar + ' manquant : contact non enregistré');
     return json(200, { ok: true, stored: false });
   }
 
   const missing = [];
   if (!apiKey) missing.push('BREVO_API_KEY');
-  if (!listId) missing.push(livreBlanc ? 'BREVO_LIST_ID_LIVRE_BLANC' : 'BREVO_LIST_ID');
+  if (!listId) missing.push(listVar);
   if (missing.length) return json(500, { error: 'config', missing });
 
   const attr = process.env.BREVO_FIRSTNAME_ATTR || 'PRENOM';
